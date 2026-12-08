@@ -14,9 +14,9 @@ No. Cairn never asks you to commit, push, pull or merge. It says *saved*, *edit 
 
 No. A notebook can be kept on your device or in a folder, with no account. You need GitHub only for notes on every device. See [Where your notes live](features/Where%20notes%20live.md).
 
-## What is the notebook Cairn opens the first time?
+## Is there a sample notebook to try Cairn on?
 
-Cairn's own guide, the notes this website is made from, opened read-only with no account so you have something to explore. Make your own notebook from its welcome card, and remove the guide whenever you like. See [Start your first notebook](guides/Start%20your%20first%20notebook.md).
+Yes: Cairn's own guide, the notes this website is made from. Once you sign in to GitHub, Cairn offers to open it read-only, so you can explore links, search and the map before writing your own. See [Look around Cairn's guide](guides/Start%20your%20first%20notebook.md#look-around-cairns-guide).
 
 ## What happens to my notes if I stop using Cairn?
 

@@ -15,10 +15,10 @@ Every page of this website is a note in a Cairn notebook on GitHub. The pages ar
 
 ## Open this site in Cairn
 
-The notes are public, in the repository [crochik/cairn-docs](https://github.com/crochik/cairn-docs), so you can open the whole site as a notebook and try Cairn on it. Cairn opens it by itself the first time (see [the guide you start in](Start%20your%20first%20notebook.md#the-guide-you-start-in)). To add it again later:
+The notes are public, in the repository [crochik/cairn-docs](https://github.com/crochik/cairn-docs), so you can open the whole site as a notebook and try Cairn on it. Once you are signed in to GitHub, Cairn offers it as **Cairn's guide** (see [Look around Cairn's guide](Start%20your%20first%20notebook.md#look-around-cairns-guide)). To add it by hand:
 
 1. In Cairn, choose **Add a notebook**, then **Open one that already exists** on GitHub.
-2. Choose **Read a public one without signing in**, and pick `crochik/cairn-docs`.
+2. Pick `crochik/cairn-docs` (or type it). Reading it without signing in works too, but GitHub allows only 60 requests an hour that way.
 3. Set the **Notes folder** to `notes`, so only the pages are listed.
 
 It opens **view only**. Choose **Make my own copy** to change it in a repository of your own.
