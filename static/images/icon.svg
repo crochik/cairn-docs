@@ -1,0 +1,46 @@
+<!--
+  The Cairn mark: four stones stacked on a path, narrowing as they rise.
+
+  A cairn is built by strangers — each person walking the path adds a stone, and
+  the pile is both the record of everyone who came before and the signal to
+  whoever comes next. That is the app: a notebook where every save is kept and
+  every copy can be handed on.
+
+  The top stone is peach rather than mint because it is the one just placed:
+  the newest save, the thing you did last. Everything below it is history.
+
+  Drawn on a 1024 grid so every platform size is a clean scale of one drawing.
+  `tool/make_icons.py` renders this to the sizes each platform wants.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E7D4F"/>
+      <stop offset="100%" stop-color="#1A5233"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF8F0"/>
+      <stop offset="100%" stop-color="#BFE3C9"/>
+    </linearGradient>
+    <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAC59E"/>
+      <stop offset="100%" stop-color="#EE8E55"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#ground)"/>
+
+  <!-- The stones. Each is a little narrower and a little shorter than the one
+       under it, and each sits a touch off-centre, because a stack nobody
+       measured is the whole point.
+
+       The group is addressed by id: make_icons.py shrinks it in place for the
+       maskable icon, so the safe-zone version keeps the same ground and the
+       same gradient rather than being pasted onto a flat colour. -->
+  <g id="stones">
+    <rect x="196" y="676" width="632" height="132" rx="66" fill="url(#stone)"/>
+    <rect x="248" y="512" width="528" height="124" rx="62" fill="url(#stone)" opacity="0.9"/>
+    <rect x="316" y="364" width="392" height="112" rx="56" fill="url(#stone)" opacity="0.82"/>
+    <rect x="386" y="236" width="252" height="94" rx="47" fill="url(#crown)"/>
+  </g>
+</svg>

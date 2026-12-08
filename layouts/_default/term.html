@@ -1,0 +1,13 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="{{ "tags/" | relURL }}">Notes by tag</a></p>
+    <h1>#{{ .Data.Term }}</h1>
+  </div>
+</section>
+<section class="wrap section-body">
+  <div class="card-grid">
+    {{ range .Pages.ByTitle }}{{ partial "card.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}

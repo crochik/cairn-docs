@@ -1,0 +1,6 @@
+<a class="card" href="{{ .RelPermalink }}">
+  <span class="card-icon">{{ partial "icon.html" (.Params.icon | default "sparkles") }}</span>
+  <span class="card-title">{{ .LinkTitle }}</span>
+  <span class="card-text">{{ .Description }}</span>
+  <span class="card-more">{{ cond (eq .Section "guides") "Read the guide" "Explore" }} {{ partial "icon.html" "arrow" }}</span>
+</a>

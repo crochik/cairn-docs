@@ -1,0 +1,24 @@
+{{- /* How the assistant answers, drawn as the three steps it takes. An
+     illustration, not a screenshot: the sample question and notes are the
+     ones in the screenshots' sample notebook. */ -}}
+<figure class="rag-flow" aria-label="How Cairn's assistant answers from your notes">
+  <div class="rag-step">
+    <span class="rag-label">1 · You ask</span>
+    <div class="rag-bubble you">What did we decide about pricing?</div>
+  </div>
+  <div class="rag-step">
+    <span class="rag-label">2 · Cairn finds the passages that answer it</span>
+    <div class="rag-passages">
+      <div class="rag-passage"><strong>{{ partial "icon.html" "files" }} Pricing decision</strong><span>We'll charge five dollars a month for the personal plan, with the first month free…</span><em>Found by meaning</em></div>
+      <div class="rag-passage"><strong>{{ partial "icon.html" "files" }} Meeting 2026-12-03</strong><span>The pricing page needs the new monthly price.</span><em>Found by words</em></div>
+      <div class="rag-passage"><strong>{{ partial "icon.html" "files" }} Website relaunch</strong><span>The pricing page follows the Pricing decision.</span><em>Found by words</em></div>
+    </div>
+  </div>
+  <div class="rag-step">
+    <span class="rag-label">3 · The model answers from them</span>
+    <div class="rag-bubble model">You chose <b>$5 a month</b> for the personal plan, with the first month free. Teams pay the same per person, billed yearly. The pricing page still needs updating for the relaunch.
+      <div class="rag-sources"><span>From your notes:</span> <a>Pricing decision</a> <a>Meeting 2026-12-03</a> <a>Website relaunch</a></div>
+    </div>
+  </div>
+  <figcaption>How an answer is put together. The passages go to the model with your question, and the notes they came from are linked under the answer.</figcaption>
+</figure>

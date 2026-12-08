@@ -1,0 +1,26 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ site.Title }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+    <div class="hero-actions left">
+      <a class="btn btn-primary" href="{{ site.Params.appURL }}">{{ partial "icon.html" "arrow" }} Open Cairn in your browser</a>
+    </div>
+  </div>
+</section>
+<section class="wrap section-body">
+  <div class="download-grid">
+    {{ range site.Params.downloads }}
+    <div class="download-card">
+      <span class="dl-platform">{{ .platform }}</span>
+      <span class="dl-name">{{ .name }}</span>
+      <span class="dl-note">{{ .note }}</span>
+      {{ with .url }}<a class="btn btn-primary" href="{{ . }}">Open</a>{{ else }}<span class="btn btn-ghost disabled">Coming soon</span>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+  <div class="prose">{{ .Content }}</div>
+</section>
+{{ partial "cta.html" . }}
+{{ end }}

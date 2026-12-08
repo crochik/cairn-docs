@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{ $section := .CurrentSection }}
+<section class="page-hero compact">
+  <div class="wrap">
+    {{ if ne $section site.Home }}<p class="eyebrow"><a href="{{ $section.RelPermalink }}">{{ $section.Title }}</a></p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    {{ partial "tags.html" . }}
+  </div>
+</section>
+<div class="wrap doc-layout{{ if eq $section site.Home }} no-sidebar{{ end }}">
+  {{ if ne $section site.Home }}
+  <aside class="doc-sidebar" aria-label="{{ $section.Title }}">
+    <details open>
+      <summary>{{ $section.Title }}</summary>
+      <ul>
+        {{ $cur := . }}
+        {{ range $section.Pages.ByWeight }}
+          <li><a href="{{ .RelPermalink }}"{{ if eq . $cur }} class="active" aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+        {{ end }}
+      </ul>
+    </details>
+  </aside>
+  {{ end }}
+  <article class="prose doc-body{{ if eq .Section "guides" }} guide{{ end }}">
+    {{ .Content }}
+    {{ partial "mentioned-in.html" . }}
+    {{ with .Params.related }}
+      <div class="related">
+        <h2>Related</h2>
+        <div class="card-grid small">
+          {{ range . }}{{ with site.GetPage . }}{{ partial "card.html" . }}{{ end }}{{ end }}
+        </div>
+      </div>
+    {{ end }}
+    <p class="note-source">{{ partial "icon.html" "files" }} <span>This page is the note {{ if site.Params.repoPublic }}<a href="{{ site.Params.repo }}/blob/main/{{ site.Params.notesPath }}/{{ replace .File.Path " " "%20" }}"><code>{{ .File.Path }}</code></a>{{ else }}<code>{{ .File.Path }}</code>{{ end }}, written in Cairn.</span></p>
+    {{ if ne $section site.Home }}
+    <nav class="pager" aria-label="Pages in this section">
+      {{ $pages := $section.Pages.ByWeight }}
+      {{ with $pages.Next . }}<a class="prev" href="{{ .RelPermalink }}"><small>Previous</small>{{ .LinkTitle }}</a>{{ else }}<span></span>{{ end }}
+      {{ with $pages.Prev . }}<a class="next" href="{{ .RelPermalink }}"><small>Next</small>{{ .LinkTitle }}</a>{{ end }}
+    </nav>
+    {{ end }}
+  </article>
+  {{ if and (ne .Params.toc false) (gt (len .TableOfContents) 80) }}
+  <aside class="doc-toc" aria-label="On this page">
+    <p>On this page</p>
+    {{ .TableOfContents }}
+  </aside>
+  {{ end }}
+</div>
+{{ partial "cta.html" . }}
+{{ end }}

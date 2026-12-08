@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="{{ site.Home.RelPermalink }}">
+        <img src="{{ "images/icon.svg" | relURL }}" alt="" width="28" height="28">
+        <span>{{ site.Title }}</span>
+      </a>
+      <p>{{ site.Params.tagline }}</p>
+      <p class="footer-notebook">This website is written in Cairn, as a notebook of Markdown notes. {{ if site.Params.repoPublic }}<a href="{{ site.Params.repo }}">Open its notes</a>, or <a href="{{ (site.GetPage "/guides/How this site is made").RelPermalink }}">read them in Cairn</a>.{{ else }}<a href="{{ (site.GetPage "/guides/How this site is made").RelPermalink }}">How it is made</a>.{{ end }}</p>
+    </div>
+    <div class="footer-cols">
+      {{ range slice "features" "guides" }}
+        {{ with site.GetPage (printf "/%s" .) }}
+        <div>
+          <h4><a href="{{ .RelPermalink }}">{{ .Title }}</a></h4>
+          <ul>
+            {{ range first 7 .Pages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+          </ul>
+        </div>
+        {{ end }}
+      {{ end }}
+      <div>
+        <h4>Cairn</h4>
+        <ul>
+          <li><a href="{{ site.Params.appURL }}">Open Cairn on the web</a></li>
+          {{ with site.GetPage "/get-cairn" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+          {{ with site.GetPage "/cairn-code" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+          {{ with site.GetPage "/faq" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+          {{ with site.GetPage "/privacy" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+          <li><a href="{{ "tags/" | relURL }}">Notes by tag</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    {{ with site.Params.company }}<p class="footer-links">An app by <a href="{{ .url }}">{{ .name }}</a> · <a href="{{ .appsUrl }}">More apps</a></p>{{ end }}
+    <p>© {{ now.Year }} crochik.com. GitHub, Obsidian, Notion, Evernote and the AI providers named here belong to their owners; Cairn is not affiliated with them.</p>
+  </div>
+</footer>

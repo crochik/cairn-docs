@@ -1,0 +1,123 @@
+# Cairn website, and a Cairn notebook.
+#
+# The pages are the Markdown notes in notes/. The source lives in crochik/cairn
+# under site/, and a workflow copies it to the public crochik/cairn-docs, which
+# anyone can add to Cairn as a demo notebook (notes folder: notes).
+#
+# Build with site/build.sh, which writes the finished site to docs/site/, served
+# by GitHub Pages at https://cairn.crochik.com/site/ beside the web app. Pass
+# BASE_URL to publish somewhere else (for example
+# https://crochik.com/apps/cairn/). Every link and asset goes through
+# relURL/RelPermalink, so the site works under any sub-path.
+baseURL = "https://cairn.crochik.com/site/"
+languageCode = "en-us"
+title = "Cairn"
+enableRobotsTXT = true
+disableKinds = ["RSS"]
+
+[taxonomies]
+  tag = "tags"
+
+[params]
+  tagline = "Notes that keep every version."
+  description = "Cairn is a Markdown notes app that keeps every version of every note in git. Links and backlinks, a map of your notes, on-device AI search and an assistant that answers from your notes, on GitHub, on your device or in a folder."
+  appURL = "https://cairn.crochik.com/"
+  codeURL = "https://cairn.crochik.com/code/"
+  # The public copy of the notes, which pages link to ("This page is the
+  # note …"). Set repoPublic = false to hide those links.
+  repo = "https://github.com/crochik/cairn-docs"
+  repoName = "crochik/cairn-docs"
+  notesPath = "notes"
+  repoPublic = true
+  # Store links are empty until the listings are live: an empty url shows
+  # "coming soon".
+  [[params.downloads]]
+    name = "Cairn on the web"
+    platform = "Any browser"
+    note = "Chrome, Safari, Edge or Firefox. Nothing to install"
+    url = "https://cairn.crochik.com/"
+  [[params.downloads]]
+    name = "App Store"
+    platform = "iPhone, iPad & Mac"
+    note = "iOS 16 or later, macOS 12 or later"
+    url = ""
+  [[params.downloads]]
+    name = "Google Play"
+    platform = "Android"
+    note = "Phones and tablets"
+    url = ""
+  [[params.downloads]]
+    name = "Windows"
+    platform = "Windows"
+    note = "Windows 10 or later"
+    url = ""
+  [[params.downloads]]
+    name = "Linux"
+    platform = "Linux"
+    note = "x64"
+    url = ""
+
+  # Rendered in the footer. crochik.com's build overrides it with its own.
+  [params.company]
+    name = "Crochik Software"
+    url = "https://crochik.com/"
+    appsUrl = "https://crochik.com/apps/"
+
+[menus]
+  [[menus.main]]
+    name = "Features"
+    pageRef = "/features"
+    weight = 10
+  [[menus.main]]
+    name = "How-to guides"
+    pageRef = "/guides"
+    weight = 20
+  [[menus.main]]
+    name = "Cairn Code"
+    pageRef = "/cairn-code"
+    weight = 30
+  [[menus.main]]
+    name = "Get Cairn"
+    pageRef = "/get-cairn"
+    weight = 40
+
+[module]
+  [[module.mounts]]
+    source = "notes"
+    target = "content"
+    # Templates are notes for Cairn to start new notes from, not pages.
+    # Pictures are served as static files (below) so a note's relative
+    # link to them works both in Cairn and on the site.
+    excludeFiles = ["Templates/**", "images/**", "Inbox.md"]
+  [[module.mounts]]
+    source = "notes/images"
+    target = "static/images"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = false
+  [markup.goldmark.extensions]
+    typographer = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+  [markup.highlight]
+    noClasses = false
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  page = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[sitemap]
+  changeFreq = "weekly"
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+  [markup.goldmark.parser.attribute]
+    block = true

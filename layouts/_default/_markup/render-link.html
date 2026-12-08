@@ -1,0 +1,27 @@
+{{- /* Notes link to each other the way Cairn writes links: relative paths to
+     the .md file ("../guides/Make%20a%20notebook.md#step"), which also work on
+     GitHub and in Obsidian. Here each is turned into the page's address. A
+     path with no note behind it fails the build, so a broken link never
+     ships. */ -}}
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse $dest -}}
+{{- $href := $dest -}}
+{{- if and (not $u.Scheme) $u.Path (not (hasPrefix $dest "//")) -}}
+  {{- $p := $u.Path -}}
+  {{- if hasPrefix $p "/" -}}{{- $p = strings.TrimPrefix "/" $p -}}{{- else -}}{{- $p = path.Join .Page.File.Dir $p -}}{{- end -}}
+  {{- if strings.HasSuffix $p ".md" -}}
+    {{- with site.GetPage $p -}}
+      {{- $href = .RelPermalink -}}
+      {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+    {{- else -}}
+      {{- errorf "%s: link to a note that does not exist: %s" $.Page.File.Path $dest -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $href = $p | relURL -}}
+  {{- end -}}
+{{- else if and (not $u.Scheme) (not $u.Path) $u.Fragment -}}
+  {{- $href = $dest -}}
+{{- end -}}
+{{- $external := in (slice "http" "https") $u.Scheme -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

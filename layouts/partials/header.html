@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
+      <img src="{{ "images/icon.svg" | relURL }}" alt="" width="32" height="32">
+      <span>{{ site.Title }}</span>
+    </a>
+    <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      {{ partial "icon.html" "menu" }}
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      {{ $current := . }}
+      {{ range site.Menus.main }}
+        {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+        {{ with .Page }}{{ if or (and (ne .Section "") (eq $current.Section .Section)) (eq $current .) }}{{ $active = true }}{{ end }}{{ end }}
+        <a href="{{ .URL }}" class="{{ if eq .Name "Get Cairn" }}nav-cta{{ end }}{{ if $active }} active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+      <button class="theme-toggle" aria-label="Switch light or dark">{{ partial "icon.html" "contrast" }}</button>
+    </nav>
+  </div>
+</header>

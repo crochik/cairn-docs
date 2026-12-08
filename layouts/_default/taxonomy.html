@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ site.Title }}</p>
+    <h1>Notes by tag</h1>
+    <p class="lede">Every page here is a note with <code>tags:</code> in its front matter, the same tags Cairn shows as chips under a note's title.</p>
+  </div>
+</section>
+<section class="wrap section-body">
+  <ul class="tag-chips big">
+    {{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Data.Term }} <small>{{ .Count }}</small></a></li>{{ end }}
+  </ul>
+</section>
+{{ end }}

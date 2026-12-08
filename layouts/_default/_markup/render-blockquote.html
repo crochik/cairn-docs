@@ -1,0 +1,12 @@
+{{- /* GitHub's alert syntax (> [!TIP]) becomes a callout; GitHub shows the
+     same notes the same way, and Cairn shows them as quotes. */ -}}
+{{- if eq .Type "alert" -}}
+{{- $kind := lower .AlertType -}}
+{{- $icon := index (dict "tip" "sparkles" "note" "info" "important" "info" "warning" "alert" "caution" "alert") $kind | default "info" -}}
+<div class="callout {{ $kind }}">
+  <span class="callout-icon">{{ partial "icon.html" $icon }}</span>
+  <div><strong>{{ .AlertTitle | default (index (dict "tip" "Tip" "note" "Note" "important" "Important" "warning" "Watch out" "caution" "Careful") $kind) }}</strong>{{ .Text }}</div>
+</div>
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}

@@ -1,0 +1,23 @@
+{{- /* Backlinks, as Cairn's "Mentioned in": every page whose Markdown links
+     to this note's file. Links are relative paths, so matching the file
+     name followed by ")" or "#" is enough within one site. */ -}}
+{{- $page := . -}}
+{{- with .File -}}
+  {{- $name := replace .LogicalName " " "%20" -}}
+  {{- $found := slice -}}
+  {{- range site.Pages -}}
+    {{- if and .File (ne . $page) -}}
+      {{- if or (strings.Contains .RawContent (printf "%s)" $name)) (strings.Contains .RawContent (printf "%s#" $name)) -}}
+        {{- $found = $found | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $found -}}
+  <div class="mentioned">
+    <h2>Mentioned in</h2>
+    <ul>
+      {{- range sort . "LinkTitle" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ with .CurrentSection }}{{ if ne . site.Home }} <small>{{ .Title }}</small>{{ end }}{{ end }}</li>{{ end -}}
+    </ul>
+  </div>
+  {{- end -}}
+{{- end -}}

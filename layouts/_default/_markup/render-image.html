@@ -1,0 +1,21 @@
+{{- /* Pictures are referenced from a note by a relative path, as Cairn writes
+     them ("../images/map.png"), and served from /images/. A title becomes a
+     caption; a picture on its own line is a figure. */ -}}
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse $dest -}}
+{{- $src := $dest -}}
+{{- if not $u.Scheme -}}
+  {{- $p := $u.Path -}}
+  {{- if hasPrefix $p "/" -}}{{- $p = strings.TrimPrefix "/" $p -}}{{- else -}}{{- $p = path.Join .Page.File.Dir $p -}}{{- end -}}
+  {{- if not (fileExists (path.Join "notes" $p)) -}}{{- errorf "%s: picture not found: %s" .Page.File.Path $dest -}}{{- end -}}
+  {{- $src = $p | relURL -}}
+{{- end -}}
+{{- $phone := strings.Contains $dest "phone" -}}
+{{- if .IsBlock -}}
+<figure class="shot{{ if $phone }} phone{{ end }}">
+  <img src="{{ $src | safeURL }}" alt="{{ .PlainText }}" loading="lazy">
+  {{- with .Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}" loading="lazy">
+{{- end -}}
