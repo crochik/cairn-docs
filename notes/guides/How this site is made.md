@@ -15,7 +15,7 @@ Every page of this website is a note in a Cairn notebook on GitHub. The pages ar
 
 ## Open this site in Cairn
 
-The notes are public, in the repository [crochik/cairn-docs](https://github.com/crochik/cairn-docs), so you can open the whole site as a notebook and try Cairn on it:
+The notes are public, in the repository [crochik/cairn-docs](https://github.com/crochik/cairn-docs), so you can open the whole site as a notebook and try Cairn on it. Cairn opens it by itself the first time (see [the guide you start in](Start%20your%20first%20notebook.md#the-guide-you-start-in)). To add it again later:
 
 1. In Cairn, choose **Add a notebook**, then **Open one that already exists** on GitHub.
 2. Choose **Read a public one without signing in**, and pick `crochik/cairn-docs`.
